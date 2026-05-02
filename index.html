@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your Tea Identity — Phúc Long Heritage Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Poppins:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink:       #0B1F11;
+  --forest:    #162B1A;
+  --moss:      #1F3D26;
+  --fern:      #2C5535;
+  --sage:      #4A7B56;
+  --mist:      #8FBB9A;
+  --gold:      #C4922A;
+  --gold-lt:   #E2B95A;
+  --gold-pale: #F0D898;
+  --cream:     #F6EFE0;
+  --parchment: #EDE3CC;
+  --rust:      #9B4A2A;
+  --blush:     #F0C6A8;
+  --white:     #FDFAF4;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  font-family: 'Poppins', sans-serif;
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ─────────── GRAIN TEXTURE OVERLAY ─────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.45;
+}
+
+section, div, header, footer { position: relative; z-index: 1; }
+
+/* ─────────── DECORATIVE LINES ─────────── */
+.ornament {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 0 auto;
+}
+.ornament-line {
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.ornament-gem {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+.ornament-gem-sm {
+  width: 5px; height: 5px;
+  background: var(--gold-pale);
+  transform: rotate(45deg);
+}
+
+/* ═══════════════════════════════════════════════
+   HERO / COVER
+═══════════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, #244530 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, #3D2200 0%, transparent 55%),
+    var(--ink);
+  overflow: hidden;
+}
+
+/* Decorative circles */
+.hero::before, .hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 146, 42, 0.12);
+}
+.hero::before {
+  width: 700px; height: 700px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: breathe 8s ease-in-out infinite;
+}
+.hero::after {
+  width: 900px; height: 900px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border-color: rgba(196, 146, 42, 0.05);
+  animation: breathe 8s 2s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  50% { transform: translate(-50%, -50%) scale(1.04); opacity: 0.6; }
+}
+
+/* Floating tea leaves */
+.tea-leaf {
+  position: absolute;
+  opacity: 0;
+  animation: leafFall linear infinite;
+  pointer-events: none;
+  font-size: 1.4rem;
+  filter: hue-rotate(20deg);
+}
+
+@keyframes leafFall {
+  0%   { opacity: 0; transform: translateY(-40px) rotate(0deg); }
+  10%  { opacity: 0.35; }
+  90%  { opacity: 0.2; }
+  100% { opacity: 0; transform: translateY(100vh) rotate(360deg); }
+}
+
+.hero-inner { max-width: 750px; }
+
+.hero-overline {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation: riseIn 1s ease both;
+}
+
+.hero-logo-ring {
+  width: 90px; height: 90px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 2rem;
+  animation: riseIn 1s 0.1s ease both;
+  position: relative;
+}
+.hero-logo-ring::before {
+  content: '';
+  position: absolute; inset: 6px;
+  border: 1px solid rgba(196,146,42,0.35);
+  border-radius: 50%;
+}
+.hero-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.2rem, 8vw, 7.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  animation: riseIn 1.1s 0.15s ease both;
+}
+.hero-title em {
+  display: block;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold-lt);
+  font-size: 0.72em;
+  letter-spacing: 0.02em;
+}
+.hero-title strong {
+  display: block;
+  font-weight: 700;
+}
+
+.hero-script {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  color: var(--gold);
+  margin: 1rem 0;
+  animation: riseIn 1.1s 0.25s ease both;
+}
+
+.hero-divider {
+  margin: 1.5rem auto;
+  max-width: 320px;
+  animation: riseIn 1.2s 0.3s ease both;
+}
+
+.hero-sub {
+  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+  color: rgba(246, 239, 224, 0.65);
+  line-height: 1.8;
+  font-weight: 300;
+  max-width: 480px;
+  margin: 0 auto 2.5rem;
+  animation: riseIn 1.3s 0.35s ease both;
+}
+
+.hero-meta {
+  display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap;
+  animation: riseIn 1.4s 0.4s ease both;
+  margin-bottom: 3rem;
+}
+.hero-meta-item {
+  display: flex; flex-direction: column; align-items: center; gap: 0.25rem;
+}
+.hero-meta-label {
+  font-size: 0.6rem; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; font-weight: 500;
+}
+.hero-meta-val {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 600; color: var(--white);
+}
+
+.hero-tags {
+  display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center;
+  animation: riseIn 1.5s 0.45s ease both;
+}
+.hero-tag {
+  border: 1px solid rgba(196,146,42,0.35);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.75rem;
+  color: var(--gold-pale);
+  background: rgba(196,146,42,0.08);
+  backdrop-filter: blur(6px);
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  animation: riseIn 2s 1s ease both;
+  color: rgba(246,239,224,0.4);
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+@keyframes scrollPulse { 0%,100%{opacity:1;transform:scaleY(1)} 50%{opacity:0.3;transform:scaleY(0.5)} }
+
+
+/* ═══════════════════════════════════════════════
+   SECTION SHARED
+═══════════════════════════════════════════════ */
+.section {
+  padding: 6rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-full {
+  padding: 6rem 2rem;
+}
+
+.section-overline {
+  font-size: 0.6rem; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; font-weight: 500;
+  margin-bottom: 0.75rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.section-title em { font-style: italic; color: var(--gold-lt); }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+
+/* ═══════════════════════════════════════════════
+   OVERVIEW STRIP
+═══════════════════════════════════════════════ */
+.overview-strip {
+  background: var(--forest);
+  border-top: 1px solid rgba(196,146,42,0.2);
+  border-bottom: 1px solid rgba(196,146,42,0.2);
+  padding: 4rem 2rem;
+}
+.overview-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0;
+}
+.overview-item {
+  padding: 2rem 2.5rem;
+  border-right: 1px solid rgba(196,146,42,0.15);
+  text-align: center;
+  transition: background 0.3s;
+}
+.overview-item:last-child { border-right: none; }
+.overview-item:hover { background: rgba(196,146,42,0.05); }
+.ov-icon {
+  font-size: 2rem; margin-bottom: 1rem;
+  display: block;
+}
+.ov-label { font-size: 0.6rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.4rem; }
+.ov-val { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--white); }
+.ov-sub { font-size: 0.78rem; color: rgba(246,239,224,0.5); margin-top: 0.3rem; font-weight: 300; }
+
+
+/* ═══════════════════════════════════════════════
+   INTRO / ABOUT
+═══════════════════════════════════════════════ */
+.intro-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.intro-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--cream);
+  border-left: 2px solid var(--gold);
+  padding-left: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.intro-text {
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: rgba(246,239,224,0.7);
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+}
+
+.intro-highlight {
+  background: rgba(196,146,42,0.12);
+  border: 1px solid rgba(196,146,42,0.25);
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  font-size: 0.85rem;
+  color: var(--gold-pale);
+  line-height: 1.7;
+}
+
+/* Stamp visual */
+.stamp-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+.stamp {
+  width: 220px;
+  aspect-ratio: 4/5;
+  background: linear-gradient(145deg, var(--forest), var(--moss));
+  border: 3px solid var(--gold);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  box-shadow: 0 0 0 6px var(--forest), 0 0 0 8px rgba(196,146,42,0.2);
+  animation: stampFloat 5s ease-in-out infinite;
+}
+@keyframes stampFloat {
+  0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-10px) rotate(-2deg)}
+}
+/* Perforated border */
+.stamp::before {
+  content: '';
+  position: absolute; inset: 8px;
+  border: 1px dashed rgba(196,146,42,0.4);
+  pointer-events: none;
+}
+.stamp-number {
+  position: absolute; top: 12px; left: 14px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem; font-weight: 700; color: var(--gold);
+}
+.stamp-since {
+  position: absolute; top: 12px; right: 14px;
+  font-size: 0.45rem; letter-spacing: 0.15em; color: var(--mist);
+  text-transform: uppercase; writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.stamp-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+.stamp-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.65rem; letter-spacing: 0.12em; color: var(--gold-pale);
+  text-transform: uppercase; text-align: center;
+  border-top: 1px solid rgba(196,146,42,0.3);
+  padding-top: 0.5rem; width: 100%;
+}
+.stamp-sub { font-size: 0.55rem; color: var(--mist); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.25rem; }
+.stamp-caption {
+  font-size: 0.72rem; color: rgba(246,239,224,0.45);
+  text-align: center; font-style: italic; font-family: 'Cormorant Garamond', serif;
+  max-width: 220px;
+}
+
+
+/* ═══════════════════════════════════════════════
+   AGENDA TIMELINE
+═══════════════════════════════════════════════ */
+.agenda-bg {
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 50%, rgba(44, 85, 53, 0.3) 0%, transparent 60%),
+    var(--forest);
+  border-top: 1px solid rgba(196,146,42,0.15);
+  border-bottom: 1px solid rgba(196,146,42,0.15);
+}
+
+.agenda-header { max-width: 1100px; margin: 0 auto 3.5rem; }
+
+.timeline {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Center axis */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--gold) 10%, var(--gold) 90%, transparent);
+  transform: translateX(-50%);
+}
+
+.tl-item {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  gap: 0;
+  margin-bottom: 3.5rem;
+  align-items: start;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s ease;
+}
+.tl-item.visible { opacity: 1; transform: translateY(0); }
+.tl-item:nth-child(odd) .tl-left  { padding-right: 2rem; text-align: right; }
+.tl-item:nth-child(odd) .tl-right { padding-left: 2rem; padding-top: 0.5rem; }
+.tl-item:nth-child(even) .tl-left  { order: 3; padding-left: 2rem; padding-top: 0.5rem; }
+.tl-item:nth-child(even) .tl-center { order: 2; }
+.tl-item:nth-child(even) .tl-right { order: 1; padding-right: 2rem; text-align: right; }
+
+.tl-center {
+  display: flex; align-items: flex-start; justify-content: center;
+  padding-top: 0.3rem;
+}
+.tl-dot {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  border: 1.5px solid;
+  flex-shrink: 0;
+  position: relative;
+  box-shadow: 0 0 20px rgba(196,146,42,0.2);
+}
+
+.tl-time {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 600;
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+.tl-duration {
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(246,239,224,0.45);
+  margin-bottom: 0.75rem;
+}
+.tl-phase-name {
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+  font-weight: 500; margin-bottom: 0.5rem;
+}
+.tl-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-weight: 600; line-height: 1.25;
+  margin-bottom: 0.6rem;
+}
+.tl-desc {
+  font-size: 0.82rem; line-height: 1.7; color: rgba(246,239,224,0.6); font-weight: 300;
+}
+
+/* color themes per phase */
+.phase1 .tl-dot { background: rgba(94,170,120,0.15); border-color: #5EAA78; color: #5EAA78; }
+.phase1 .tl-time, .phase1 .tl-title { color: #85CFA0; }
+.phase1 .tl-phase-name { color: #5EAA78; }
+
+.phase2 .tl-dot { background: rgba(196,146,42,0.15); border-color: var(--gold); color: var(--gold); }
+.phase2 .tl-time, .phase2 .tl-title { color: var(--gold-lt); }
+.phase2 .tl-phase-name { color: var(--gold); }
+
+.phase3 .tl-dot { background: rgba(155,74,42,0.2); border-color: #D4825A; color: #D4825A; }
+.phase3 .tl-time, .phase3 .tl-title { color: var(--blush); }
+.phase3 .tl-phase-name { color: #D4825A; }
+
+.phase4 .tl-dot { background: rgba(100,160,210,0.15); border-color: #6AB0D4; color: #6AB0D4; }
+.phase4 .tl-time, .phase4 .tl-title { color: #A8D8F0; }
+.phase4 .tl-phase-name { color: #6AB0D4; }
+
+
+/* ═══════════════════════════════════════════════
+   PHASE DETAIL CARDS
+═══════════════════════════════════════════════ */
+.phases-section { padding: 6rem 2rem; }
+.phases-header { max-width: 1100px; margin: 0 auto 4rem; text-align: center; }
+
+.phase-card {
+  max-width: 1100px;
+  margin: 0 auto 5rem;
+  display: grid;
+  grid-template-columns: 5fr 4fr;
+  gap: 0;
+  border: 1px solid rgba(196,146,42,0.15);
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.phase-card.visible { opacity: 1; transform: translateY(0); }
+.phase-card.flip { grid-template-columns: 4fr 5fr; }
+.phase-card.flip .phase-visual-col { order: -1; }
+
+.phase-content-col {
+  padding: 3.5rem;
+  background: var(--forest);
+}
+.phase-visual-col {
+  position: relative;
+  overflow: hidden;
+  min-height: 480px;
+}
+
+.pc-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 6rem; font-weight: 700;
+  color: rgba(196,146,42,0.08);
+  line-height: 1;
+  position: absolute; top: -0.5rem; right: 1rem;
+  pointer-events: none;
+}
+
+.pc-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.pc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 600; line-height: 1.15;
+  margin-bottom: 0.4rem;
+}
+.pc-title em { font-style: italic; font-weight: 300; display: block; }
+
+.pc-timing {
+  font-size: 0.75rem; color: rgba(246,239,224,0.4);
+  letter-spacing: 0.1em; margin-bottom: 1.5rem;
+}
+
+.pc-desc {
+  font-size: 0.92rem; line-height: 1.85; color: rgba(246,239,224,0.72);
+  font-weight: 300; margin-bottom: 2rem;
+  border-left: 2px solid rgba(196,146,42,0.3);
+  padding-left: 1rem;
+}
+
+.pc-activities { margin-bottom: 2rem; }
+.pc-activities-title {
+  font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: rgba(246,239,224,0.4); margin-bottom: 1rem; font-weight: 600;
+}
+.activity {
+  display: flex; gap: 1rem; align-items: flex-start;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(196,146,42,0.08);
+}
+.activity:last-child { border-bottom: none; }
+.act-icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 0.9rem;
+}
+.act-body {}
+.act-title { font-size: 0.88rem; font-weight: 500; color: var(--cream); margin-bottom: 0.2rem; }
+.act-sub { font-size: 0.78rem; color: rgba(246,239,224,0.5); line-height: 1.5; font-weight: 300; }
+
+.pc-materials {
+  background: rgba(0,0,0,0.2);
+  border: 1px solid rgba(196,146,42,0.1);
+  border-radius: 2px;
+  padding: 1rem 1.25rem;
+}
+.pc-materials-title {
+  font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 0.6rem; font-weight: 600;
+}
+.material-tags {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+}
+.mat-tag {
+  font-size: 0.72rem; color: rgba(246,239,224,0.65);
+  background: rgba(196,146,42,0.1);
+  border: 1px solid rgba(196,146,42,0.18);
+  border-radius: 2px;
+  padding: 0.2rem 0.6rem;
+}
+
+/* Visual column content */
+.phase-visual-col {
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Phase 1 – taste profiling visual */
+.taste-viz {
+  padding: 3rem 2.5rem;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #0F2A18, #1A3D24);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2rem;
+}
+.taste-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%;
+}
+.taste-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(196,146,42,0.15);
+  border-radius: 2px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  transition: all 0.4s;
+  cursor: default;
+}
+.taste-card:hover {
+  background: rgba(196,146,42,0.08);
+  border-color: rgba(196,146,42,0.4);
+  transform: translateY(-3px);
+}
+.tc-icon { font-size: 2rem; margin-bottom: 0.6rem; display: block; }
+.tc-label { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--cream); margin-bottom: 0.3rem; }
+.tc-desc { font-size: 0.7rem; color: rgba(246,239,224,0.5); line-height: 1.5; }
+.tc-bar { height: 3px; border-radius: 999px; margin-top: 0.6rem; }
+
+.taste-cta {
+  text-align: center;
+}
+.taste-cta-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-style: italic;
+  color: var(--gold-pale);
+  margin-bottom: 0.5rem;
+}
+.taste-question {
+  font-size: 0.7rem; color: rgba(246,239,224,0.4); letter-spacing: 0.15em; text-transform: uppercase;
+}
+
+/* Phase 2 – recipe card visual */
+.recipe-viz {
+  padding: 3rem 2.5rem;
+  width: 100%; height: 100%;
+  background: linear-gradient(145deg, #1F1206, #3D2410);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.5rem;
+}
+.recipe-card {
+  width: 100%; max-width: 260px;
+  background: var(--parchment);
+  color: var(--ink);
+  padding: 1.75rem 1.5rem;
+  position: relative;
+  border-radius: 1px;
+  box-shadow: 4px 4px 0 rgba(0,0,0,0.3), 0 10px 30px rgba(0,0,0,0.4);
+  transform: rotate(-1.5deg);
+  animation: cardRock 4s ease-in-out infinite;
+}
+@keyframes cardRock {
+  0%,100%{transform:rotate(-1.5deg)} 50%{transform:rotate(0.5deg)}
+}
+.rc-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(11,31,17,0.15);
+}
+.rc-logo { font-size: 0.55rem; letter-spacing: 0.2em; color: var(--rust); font-weight: 700; text-transform: uppercase; }
+.rc-heart { color: var(--rust); font-size: 0.9rem; }
+.rc-drink-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 0.1rem;
+}
+.rc-sub-name {
+  font-size: 0.65rem; color: rgba(11,31,17,0.5); letter-spacing: 0.1em; margin-bottom: 1rem;
+}
+.rc-row-item {
+  display: flex; gap: 0.5rem; align-items: flex-start;
+  font-size: 0.75rem; color: var(--ink);
+  padding: 0.3rem 0;
+  border-bottom: 1px dotted rgba(11,31,17,0.1);
+}
+.rc-row-item:last-of-type { border-bottom: none; margin-bottom: 0.75rem; }
+.rc-row-label { color: rgba(11,31,17,0.5); min-width: 60px; }
+.rc-row-val { font-weight: 500; }
+.rc-footer {
+  background: var(--ink);
+  color: var(--gold);
+  padding: 0.5rem;
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 600;
+  letter-spacing: 0.1em;
+  border-radius: 1px;
+  margin: 0 -1.5rem -1.75rem;
+}
+.rc-footer-sub { font-size: 0.5rem; letter-spacing: 0.2em; color: rgba(196,146,42,0.6); display: block; }
+
+.recipe-label {
+  font-size: 0.65rem; color: rgba(246,239,224,0.4); text-align: center;
+  letter-spacing: 0.15em; text-transform: uppercase;
+}
+
+/* Phase 3 – passport visual */
+.passport-viz {
+  padding: 3rem 2.5rem;
+  width: 100%; height: 100%;
+  background: linear-gradient(145deg, #0D1E2E, #1A3045);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.5rem;
+}
+.passport-cover {
+  width: 180px; aspect-ratio: 7/10;
+  background: linear-gradient(145deg, #0D4A2A, #1A7040);
+  border-radius: 4px 12px 12px 4px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem 1rem;
+  box-shadow: -3px 0 0 rgba(0,0,0,0.4), 6px 8px 30px rgba(0,0,0,0.5);
+  position: relative;
+  animation: passportFloat 4s ease-in-out infinite;
+}
+@keyframes passportFloat {
+  0%,100%{transform:rotate(3deg) translateY(0)} 50%{transform:rotate(3deg) translateY(-8px)}
+}
+.passport-cover::before {
+  content: '';
+  position: absolute;
+  left: 4px; top: 0; bottom: 0; width: 8px;
+  background: rgba(0,0,0,0.2);
+  border-radius: 4px 0 0 4px;
+}
+.pp-logo-ring {
+  width: 50px; height: 50px;
+  border: 1px solid rgba(196,146,42,0.6);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+}
+.pp-title {
+  font-size: 0.45rem; letter-spacing: 0.15em; color: var(--gold-pale);
+  text-transform: uppercase; text-align: center; font-weight: 600;
+  line-height: 1.6;
+}
+.pp-script {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 1rem; color: var(--gold);
+}
+.pp-since { font-size: 0.4rem; letter-spacing: 0.2em; color: rgba(196,146,42,0.5); }
+
+.passport-features {
+  display: flex; flex-direction: column; gap: 0.6rem;
+}
+.pf-row {
+  display: flex; align-items: center; gap: 0.75rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(100,160,210,0.15);
+  border-radius: 2px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.78rem;
+}
+.pf-icon { font-size: 1rem; }
+.pf-text { color: rgba(246,239,224,0.7); }
+
+/* Phase 4 – celebrate visual */
+.celebrate-viz {
+  padding: 3rem 2.5rem;
+  width: 100%; height: 100%;
+  background: linear-gradient(145deg, #121F2E, #1A2E3D);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.5rem;
+  overflow: hidden;
+  position: relative;
+}
+.celebration-badges {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+.cel-badge {
+  width: 110px; aspect-ratio: 1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.65rem; text-align: center;
+  animation: badgePop 3s ease-in-out infinite;
+}
+.cel-badge:nth-child(2) { animation-delay: 0.5s; }
+.cel-badge:nth-child(3) { animation-delay: 1s; }
+.cel-badge:nth-child(4) { animation-delay: 1.5s; }
+@keyframes badgePop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+.cel-badge-icon { font-size: 2.2rem; }
+.cel-badge-name { color: var(--gold-pale); font-weight: 500; font-size: 0.7rem; }
+.cel-badge-desc { color: rgba(246,239,224,0.45); font-size: 0.6rem; }
+
+.celebrate-msg {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-style: italic;
+  color: var(--gold-lt);
+  text-align: center;
+}
+
+
+/* ═══════════════════════════════════════════════
+   MATERIALS SECTION
+═══════════════════════════════════════════════ */
+.materials-bg {
+  background: var(--moss);
+  border-top: 1px solid rgba(196,146,42,0.15);
+  border-bottom: 1px solid rgba(196,146,42,0.15);
+}
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(196,146,42,0.1);
+  border: 1px solid rgba(196,146,42,0.1);
+  max-width: 1100px; margin: 0 auto;
+}
+.material-item {
+  background: var(--moss);
+  padding: 2rem 1.75rem;
+  transition: background 0.3s;
+}
+.material-item:hover { background: rgba(196,146,42,0.07); }
+.mi-icon { font-size: 1.8rem; margin-bottom: 0.75rem; display: block; }
+.mi-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--cream); margin-bottom: 0.4rem; }
+.mi-desc { font-size: 0.78rem; color: rgba(246,239,224,0.55); line-height: 1.6; font-weight: 300; }
+
+
+/* ═══════════════════════════════════════════════
+   TAKEAWAY SECTION
+═══════════════════════════════════════════════ */
+.takeaway-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  max-width: 1100px; margin: 0 auto;
+  align-items: start;
+}
+.takeaway-list { display: flex; flex-direction: column; gap: 1rem; }
+.tk-item {
+  display: flex; gap: 1.25rem; align-items: flex-start;
+  padding: 1.25rem 1.5rem;
+  background: var(--forest);
+  border: 1px solid rgba(196,146,42,0.12);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.tk-item:hover { border-color: rgba(196,146,42,0.35); background: rgba(22,43,26,0.8); }
+.tk-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 700;
+  color: var(--gold);
+  opacity: 0.5;
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 2rem;
+}
+.tk-body {}
+.tk-title { font-size: 0.9rem; font-weight: 500; color: var(--cream); margin-bottom: 0.25rem; }
+.tk-sub { font-size: 0.78rem; color: rgba(246,239,224,0.5); line-height: 1.55; font-weight: 300; }
+
+.takeaway-right {}
+.passport-preview-large {
+  background: linear-gradient(145deg, var(--forest), #0D2818);
+  border: 1px solid rgba(196,146,42,0.2);
+  padding: 2.5rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.ppl-title {
+  font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem;
+}
+.badge-stamps {
+  display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;
+}
+.badge-stamp {
+  width: 72px; aspect-ratio: 4/5;
+  background: linear-gradient(145deg, var(--moss), var(--fern));
+  border: 2px solid rgba(196,146,42,0.4);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.3rem;
+  font-size: 0.45rem; color: var(--gold-pale);
+  text-transform: uppercase; letter-spacing: 0.08em; text-align: center;
+  position: relative;
+  box-shadow: 0 0 0 3px var(--forest), 0 0 0 4px rgba(196,146,42,0.15);
+}
+.badge-stamp::before {
+  content: '';
+  position: absolute; inset: 4px;
+  border: 1px dashed rgba(196,146,42,0.25);
+}
+.bs-icon { font-size: 1.5rem; }
+.bs-name { font-size: 0.45rem; line-height: 1.3; }
+
+.passport-note {
+  font-size: 0.75rem; color: rgba(246,239,224,0.45);
+  font-style: italic; font-family: 'Cormorant Garamond', serif;
+  line-height: 1.6; text-align: center;
+}
+
+
+/* ═══════════════════════════════════════════════
+   FAQ / TIPS SECTION
+═══════════════════════════════════════════════ */
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px; margin: 0 auto;
+}
+.tip-card {
+  background: var(--forest);
+  border: 1px solid rgba(196,146,42,0.12);
+  padding: 1.75rem;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.tip-card:hover { border-color: rgba(196,146,42,0.3); }
+.tip-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+}
+.tip1::before { background: linear-gradient(90deg, #5EAA78, transparent); }
+.tip2::before { background: linear-gradient(90deg, var(--gold), transparent); }
+.tip3::before { background: linear-gradient(90deg, #D4825A, transparent); }
+.tip-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+.tip-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 600; color: var(--cream); margin-bottom: 0.5rem;
+}
+.tip-text { font-size: 0.82rem; color: rgba(246,239,224,0.6); line-height: 1.7; font-weight: 300; }
+
+
+/* ═══════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════ */
+.footer {
+  background: var(--ink);
+  border-top: 1px solid rgba(196,146,42,0.15);
+  padding: 5rem 2rem 3rem;
+  text-align: center;
+}
+.footer-ornament { max-width: 400px; margin: 0 auto 3rem; }
+.footer-logo-large {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; font-weight: 600;
+  color: var(--white); margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+.footer-slogan {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 1.8rem; color: var(--gold);
+  margin-bottom: 2rem;
+}
+.footer-meta {
+  display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+  font-size: 0.72rem; color: rgba(246,239,224,0.35);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 3rem;
+}
+.footer-meta span { color: rgba(196,146,42,0.5); }
+.footer-hashtag {
+  font-size: 0.75rem; color: rgba(196,146,42,0.5);
+  letter-spacing: 0.1em;
+}
+.footer-copy {
+  margin-top: 3rem;
+  font-size: 0.65rem; color: rgba(246,239,224,0.2);
+  letter-spacing: 0.1em;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .intro-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .stamp { display: none; }
+  .phase-card { grid-template-columns: 1fr !important; }
+  .phase-card.flip .phase-visual-col { order: 0; }
+  .phase-visual-col { min-height: 320px; }
+  .timeline::before { left: 24px; }
+  .tl-item { grid-template-columns: 48px 1fr; }
+  .tl-item .tl-left,
+  .tl-item.tl-item:nth-child(even) .tl-right { display: none; }
+  .tl-item .tl-right,
+  .tl-item:nth-child(even) .tl-left { order: 1; padding-left: 1rem !important; padding-right: 0 !important; text-align: left !important; }
+  .tl-item:nth-child(even) .tl-center { order: 0; }
+  .takeaway-layout { grid-template-columns: 1fr; }
+  .overview-grid { grid-template-columns: 1fr 1fr; }
+  .overview-item { border-right: none; border-bottom: 1px solid rgba(196,146,42,0.15); }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ FLOATING LEAVES ═══ -->
+<div style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden">
+  <span class="tea-leaf" style="left:10%;animation-duration:18s;animation-delay:0s">🍃</span>
+  <span class="tea-leaf" style="left:25%;animation-duration:22s;animation-delay:4s;font-size:0.9rem">🌿</span>
+  <span class="tea-leaf" style="left:50%;animation-duration:16s;animation-delay:2s">🍃</span>
+  <span class="tea-leaf" style="left:70%;animation-duration:20s;animation-delay:7s;font-size:1rem">🌿</span>
+  <span class="tea-leaf" style="left:88%;animation-duration:25s;animation-delay:1s;font-size:0.8rem">🍃</span>
+</div>
+
+<!-- ═══════════════════════════════════════
+     HERO COVER
+════════════════════════════════════════ -->
+<header class="hero">
+  <!-- Decorative watermark tea illustration -->
+  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:0;opacity:0.04">
+    <svg width="500" height="500" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="250" cy="250" r="240" stroke="#C4922A" stroke-width="1.5"/>
+      <circle cx="250" cy="250" r="210" stroke="#C4922A" stroke-width="0.8"/>
+      <!-- large tea cup -->
+      <path d="M160 220 Q158 310 250 318 Q342 310 340 220 Z" stroke="#C4922A" stroke-width="3" fill="none"/>
+      <path d="M340 240 Q380 240 380 268 Q380 296 340 290" stroke="#C4922A" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <ellipse cx="250" cy="322" rx="100" ry="14" stroke="#C4922A" stroke-width="2" fill="none"/>
+      <!-- steam -->
+      <path d="M210 210 Q205 185 215 165 Q225 145 218 122" stroke="#C4922A" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M250 205 Q245 180 255 160 Q265 140 258 117" stroke="#C4922A" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M290 210 Q285 185 295 165 Q305 145 298 122" stroke="#C4922A" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <!-- leaves around -->
+      <path d="M100 250 Q80 220 100 195 Q120 220 100 250Z" stroke="#5EAA78" stroke-width="2" fill="none"/>
+      <path d="M400 250 Q420 220 400 195 Q380 220 400 250Z" stroke="#5EAA78" stroke-width="2" fill="none"/>
+      <path d="M130 350 Q110 325 125 298 Q148 323 130 350Z" stroke="#5EAA78" stroke-width="2" fill="none"/>
+      <path d="M370 350 Q390 325 375 298 Q352 323 370 350Z" stroke="#5EAA78" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+  <div class="hero-inner" style="padding-bottom:5rem">
+    <p class="hero-overline">Phúc Long Heritage · Since 1968 · Workshop Trải Nghiệm</p>
+
+    <div class="hero-logo-ring">
+      <svg width="62" height="62" viewBox="0 0 62 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer ring -->
+        <circle cx="31" cy="31" r="29.5" stroke="#C4922A" stroke-width="1"/>
+        <!-- Inner ring -->
+        <circle cx="31" cy="31" r="24.5" stroke="#C4922A" stroke-width="0.6" stroke-dasharray="2 2"/>
+        <!-- Tea cup body -->
+        <path d="M22 26 Q22 38 31 39 Q40 38 40 26 Z" fill="none" stroke="#C4922A" stroke-width="1.2" stroke-linejoin="round"/>
+        <!-- Cup handle -->
+        <path d="M40 28 Q46 28 46 33 Q46 37 40 36" fill="none" stroke="#C4922A" stroke-width="1.1" stroke-linecap="round"/>
+        <!-- Saucer -->
+        <ellipse cx="31" cy="40.5" rx="11" ry="2" fill="none" stroke="#C4922A" stroke-width="1"/>
+        <!-- Steam wisps -->
+        <path d="M27 23 Q26 20 27.5 18 Q29 16 28 14" fill="none" stroke="#C4922A" stroke-width="0.9" stroke-linecap="round"/>
+        <path d="M31 22 Q30 19 31.5 17 Q33 15 32 13" fill="none" stroke="#C4922A" stroke-width="0.9" stroke-linecap="round"/>
+        <path d="M35 23 Q34 20 35.5 18 Q37 16 36 14" fill="none" stroke="#C4922A" stroke-width="0.9" stroke-linecap="round"/>
+        <!-- Bottom text: SINCE 1968 -->
+        <path id="bottomArc" d="M 10 31 A 21 21 0 0 0 52 31" fill="none"/>
+        <text font-family="'Poppins', sans-serif" font-size="4.2" fill="#C4922A" letter-spacing="1.2">
+          <textPath href="#bottomArc" startOffset="12%">SINCE 1968 · TEA &amp; COFFEE</textPath>
+        </text>
+      </svg>
+    </div>
+
+    <h1 class="hero-title">
+      <em>Find Your</em>
+      <strong>Tea Identity</strong>
+    </h1>
+
+    <div class="hero-script">Khám Phá Bản Sắc Trà</div>
+
+    <div class="hero-divider">
+      <div class="ornament">
+        <div class="ornament-line"></div>
+        <div class="ornament-gem-sm"></div>
+        <div class="ornament-gem"></div>
+        <div class="ornament-gem-sm"></div>
+        <div class="ornament-line"></div>
+      </div>
+    </div>
+
+    <p class="hero-sub">
+      Một hành trình 60–90 phút biến bạn từ người thưởng trà thành nghệ nhân sáng tạo — khám phá gu trà cá nhân, pha chế công thức riêng, và mang về bản sắc trà độc nhất của mình.
+    </p>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Thời lượng</span>
+        <span class="hero-meta-val">60–90 phút</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Đối tượng</span>
+        <span class="hero-meta-val">Mọi lứa tuổi</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Hình thức</span>
+        <span class="hero-meta-val">Tương tác</span>
+      </div>
+    </div>
+
+    <div class="hero-tags">
+      <span class="hero-tag">🌸 Taste Profiling</span>
+      <span class="hero-tag">🧪 Pha Chế Cá Nhân</span>
+      <span class="hero-tag">📱 Digital Tea Passport</span>
+      <span class="hero-tag">👯 Tea Twins</span>
+      <span class="hero-tag">🏅 Exclusive Badge</span>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Khám phá</span>
+    <div class="scroll-line"></div>
+  </div>
+</header>
+
+
+
+
+<!-- ═ DECORATIVE DIVIDER ═ -->
+<div style="text-align:center;padding:0.5rem 0;background:var(--forest);line-height:0;overflow:hidden">
+  <svg width="100%" height="36" viewBox="0 0 1200 36" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <!-- repeating leaf motif row -->
+    <g opacity="0.35" fill="none" stroke="#C4922A" stroke-width="0.8">
+      <!-- left spray -->
+      <path d="M520 18 Q530 8 545 12 Q535 22 520 18Z"/>
+      <path d="M520 18 Q528 28 543 24 Q533 14 520 18Z"/>
+      <path d="M520 18 Q508 8 494 13 Q504 23 520 18Z"/>
+      <path d="M520 18 Q512 28 497 23 Q507 13 520 18Z"/>
+      <!-- stem -->
+      <line x1="520" y1="18" x2="560" y2="18"/>
+      <!-- gem center -->
+      <rect x="558" y="15" width="6" height="6" transform="rotate(45 561 18)" fill="#C4922A" opacity="0.6"/>
+      <!-- right gems -->
+      <line x1="567" y1="18" x2="590" y2="18"/>
+      <rect x="588" y="15.5" width="5" height="5" transform="rotate(45 590.5 18)" fill="#C4922A" opacity="0.35"/>
+      <line x1="593" y1="18" x2="610" y2="18"/>
+      <!-- right spray -->
+      <path d="M680 18 Q670 8 655 12 Q665 22 680 18Z"/>
+      <path d="M680 18 Q672 28 657 24 Q667 14 680 18Z"/>
+      <path d="M680 18 Q692 8 706 13 Q696 23 680 18Z"/>
+      <path d="M680 18 Q688 28 703 23 Q693 13 680 18Z"/>
+      <line x1="640" y1="18" x2="680" y2="18"/>
+      <line x1="610" y1="18" x2="630" y2="18"/>
+      <rect x="628" y="15.5" width="5" height="5" transform="rotate(45 630.5 18)" fill="#C4922A" opacity="0.35"/>
+      <line x1="633" y1="18" x2="640" y2="18"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ═══════════════════════════════════════
+     OVERVIEW STRIP
+════════════════════════════════════════ -->
+<div class="overview-strip">
+  <div class="overview-grid">
+    <div class="overview-item reveal">
+      <span class="ov-icon">🎯</span>
+      <div class="ov-label">Mục tiêu</div>
+      <div class="ov-val">Xây dựng<br>Tea Identity</div>
+      <div class="ov-sub">Chuyển từ trend-chaser<br>→ tea connoisseur</div>
+    </div>
+    <div class="overview-item reveal reveal-delay-1">
+      <span class="ov-icon">🧑‍🤝‍🧑</span>
+      <div class="ov-label">Quy mô</div>
+      <div class="ov-val">10–25 người</div>
+      <div class="ov-sub">Nhóm nhỏ, tương tác cao</div>
+    </div>
+    <div class="overview-item reveal reveal-delay-2">
+      <span class="ov-icon">🏪</span>
+      <div class="ov-label">Không gian</div>
+      <div class="ov-val" style="white-space:nowrap">Private Meeting Room</div>
+      <div class="ov-sub" style="white-space:nowrap">Đặt trước tại chi nhánh Phúc Long</div>
+    </div>
+    <div class="overview-item reveal reveal-delay-3">
+      <span class="ov-icon">🎁</span>
+      <div class="ov-label">Phù hợp với</div>
+      <div class="ov-val">Team-building<br>Sinh nhật<br>Nhóm bạn</div>
+      <div class="ov-sub">Và tất cả những ai yêu trà</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     INTRO / ABOUT
+════════════════════════════════════════ -->
+<section class="section">
+  <div class="intro-layout">
+    <div class="reveal">
+      <p class="section-overline">Về Workshop</p>
+      <h2 class="section-title">Tại sao <em>Find Your Tea Identity</em> khác biệt?</h2>
+      <blockquote class="intro-quote">
+        "Bạn không chỉ uống trà — bạn tạo ra một phần của chính mình."
+      </blockquote>
+      <p class="intro-text">
+        Trong khi các workshop thông thường chỉ dừng lại ở việc nghe giới thiệu và nhìn barista pha chế, <strong>Find Your Tea Identity</strong> đặt bạn vào trung tâm của toàn bộ trải nghiệm. Từ việc xác định gu trà cá nhân, tự tay pha chế công thức độc quyền, cho đến lưu giữ bản sắc đó mãi mãi trên Phúc Long Digital Tea Passport.
+      </p>
+      <p class="intro-text">
+        Workshop là cầu nối giữa di sản trà truyền thống hơn 55 năm của Phúc Long với thế hệ khách hàng trẻ yêu sáng tạo và cá nhân hóa — tạo ra một kết nối cảm xúc thực sự, bền vững hơn bất kỳ chương trình khuyến mãi nào.
+      </p>
+      <div class="intro-highlight">
+        ✦ &nbsp; Mỗi người ra về với <strong>công thức trà độc nhất</strong>, <strong>mã số cá nhân</strong> có thể đặt lại tại bất kỳ chi nhánh nào, và <strong>Tea Passport Badge</strong> đầu tiên trong hành trình sưu tập.
+      </div>
+    </div>
+
+    <div class="stamp-visual reveal reveal-delay-2">
+      <div class="stamp">
+        <div class="stamp-number">19</div>
+        <div class="stamp-since">SINCE 1968</div>
+        <div class="stamp-icon">🍃</div>
+        <div class="stamp-name">Tea Explorer<br>Workshop</div>
+        <div class="stamp-sub">Phúc Long Heritage</div>
+      </div>
+      <div class="stamp-caption">
+        Mỗi người tham gia sẽ nhận được badge tem thư<br>
+        đầu tiên của hành trình Tea Connoisseur
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     AGENDA TIMELINE
+════════════════════════════════════════ -->
+<div style="text-align:center;padding:0;overflow:hidden;background:var(--forest);border-top:1px solid rgba(196,146,42,0.1)">
+  <svg width="100%" height="48" viewBox="0 0 1200 48" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+    <g opacity="0.22" fill="#5EAA78">
+      <!-- scattered tea leaves top bar -->
+      <ellipse cx="60" cy="24" rx="18" ry="7" transform="rotate(-30 60 24)"/>
+      <ellipse cx="100" cy="16" rx="14" ry="5" transform="rotate(20 100 16)"/>
+      <ellipse cx="140" cy="30" rx="16" ry="6" transform="rotate(-15 140 30)"/>
+      <ellipse cx="1060" cy="18" rx="16" ry="6" transform="rotate(25 1060 18)"/>
+      <ellipse cx="1100" cy="30" rx="14" ry="5" transform="rotate(-20 1100 30)"/>
+      <ellipse cx="1145" cy="20" rx="18" ry="7" transform="rotate(10 1145 20)"/>
+    </g>
+    <g opacity="0.18" fill="none" stroke="#C4922A" stroke-width="0.7">
+      <line x1="200" y1="24" x2="500" y2="24"/>
+      <circle cx="600" cy="24" r="6"/>
+      <line x1="700" y1="24" x2="1000" y2="24"/>
+      <circle cx="500" cy="24" r="3"/>
+      <circle cx="700" cy="24" r="3"/>
+    </g>
+  </svg>
+</div>
+<div class="agenda-bg">
+  <div class="section-full">
+    <div class="agenda-header reveal" style="text-align:center">
+      <p class="section-overline" style="text-align:center">Chương Trình</p>
+      <h2 class="section-title" style="text-align:center">Hành trình <em>90 phút</em> của bạn</h2>
+      <div class="ornament" style="max-width:300px;margin:0 auto 1rem">
+        <div class="ornament-line"></div>
+        <div class="ornament-gem-sm"></div>
+        <div class="ornament-gem"></div>
+        <div class="ornament-gem-sm"></div>
+        <div class="ornament-line"></div>
+      </div>
+      <p style="color:rgba(246,239,224,0.5);font-size:0.85rem;font-weight:300;max-width:500px;margin:0 auto">
+        Bốn phase được thiết kế chặt chẽ, mỗi phase xây dựng trên nền tảng của phase trước — dẫn dắt bạn từ người mới đến một Tea Connoisseur thực thụ.
+      </p>
+    </div>
+
+    <div class="timeline">
+
+      <!-- P1 -->
+      <div class="tl-item phase1 reveal">
+        <div class="tl-left">
+          <div class="tl-time">0:00</div>
+          <div class="tl-duration">— 0:20 · 20 phút</div>
+        </div>
+        <div class="tl-center">
+          <div class="tl-dot">🌸</div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-phase-name">Phase 01 · Khám Phá</div>
+          <div class="tl-title">Taste Profiling<br>Định Vị Gu Trà</div>
+          <div class="tl-desc">Người hướng dẫn dẫn bạn qua 4 nhóm hương vị đặc trưng. Thử, cảm nhận, và xác định "ngôn ngữ trà" riêng của bản thân.</div>
+        </div>
+      </div>
+
+      <!-- P2 -->
+      <div class="tl-item phase2 reveal reveal-delay-1">
+        <div class="tl-left">
+          <div class="tl-phase-name">Phase 02 · Sáng Tạo</div>
+          <div class="tl-title">Create Your Signature<br>Tạo Công Thức Riêng</div>
+          <div class="tl-desc">Trung tâm của toàn bộ workshop. Bạn trở thành barista — pha chế, điều chỉnh, và hoàn thiện công thức trà đặc trưng của riêng mình.</div>
+        </div>
+        <div class="tl-center">
+          <div class="tl-dot">🧪</div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-time">0:20</div>
+          <div class="tl-duration">— 0:50 · 30 phút</div>
+        </div>
+      </div>
+
+      <!-- P3 -->
+      <div class="tl-item phase3 reveal reveal-delay-2">
+        <div class="tl-left">
+          <div class="tl-time">0:50</div>
+          <div class="tl-duration">— 1:15 · 25 phút</div>
+        </div>
+        <div class="tl-center">
+          <div class="tl-dot">📱</div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-phase-name">Phase 03 · Số Hóa</div>
+          <div class="tl-title">Save to Digital Profile<br>Lưu Bản Sắc Trà</div>
+          <div class="tl-desc">Công thức của bạn được lưu vĩnh viễn trên Phúc Long App, kèm mã cá nhân độc quyền. Mở khóa Tea Explorer Badge đầu tiên.</div>
+        </div>
+      </div>
+
+      <!-- P4 -->
+      <div class="tl-item phase4 reveal reveal-delay-3">
+        <div class="tl-left">
+          <div class="tl-phase-name">Phase 04 · Kết Nối</div>
+          <div class="tl-title">Share & Celebrate<br>Chia Sẻ &amp; Gắn Kết</div>
+          <div class="tl-desc">Kết thúc workshop bằng khoảnh khắc chia sẻ, gặp gỡ Tea Twins và nhận phần quà từ Phúc Long — khởi đầu hành trình Tea Connoisseur.</div>
+        </div>
+        <div class="tl-center">
+          <div class="tl-dot">🎉</div>
+        </div>
+        <div class="tl-right">
+          <div class="tl-time">1:15</div>
+          <div class="tl-duration">— 1:30 · 15 phút</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     PHASE DETAIL CARDS
+════════════════════════════════════════ -->
+<div class="phases-section">
+
+  <div class="phases-header reveal">
+    <p class="section-overline">Chi Tiết Từng Phase</p>
+    <h2 class="section-title">Bên trong <em>workshop</em></h2>
+    <div class="ornament" style="max-width:280px;margin:0 auto">
+      <div class="ornament-line"></div>
+      <div class="ornament-gem-sm"></div>
+      <div class="ornament-gem"></div>
+      <div class="ornament-gem-sm"></div>
+      <div class="ornament-line"></div>
+    </div>
+  </div>
+
+  <!-- ── Decorative tea branch illustration ── -->
+  <div style="text-align:center;margin:1rem 0 2.5rem;opacity:0.5;pointer-events:none">
+    <svg width="600" height="60" viewBox="0 0 600 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
+      <!-- main stem -->
+      <path d="M60 30 Q200 28 300 30 Q400 32 540 30" stroke="#C4922A" stroke-width="0.8" opacity="0.6"/>
+      <!-- left gem -->
+      <rect x="57" y="27" width="6" height="6" transform="rotate(45 60 30)" fill="#C4922A" opacity="0.5"/>
+      <!-- right gem -->
+      <rect x="537" y="27" width="6" height="6" transform="rotate(45 540 30)" fill="#C4922A" opacity="0.5"/>
+      <!-- center diamond -->
+      <rect x="296" y="26" width="8" height="8" transform="rotate(45 300 30)" fill="#C4922A" opacity="0.7"/>
+      <!-- small mid gems -->
+      <rect x="196" y="27.5" width="5" height="5" transform="rotate(45 198.5 30)" fill="#C4922A" opacity="0.4"/>
+      <rect x="397" y="27.5" width="5" height="5" transform="rotate(45 399.5 30)" fill="#C4922A" opacity="0.4"/>
+      <!-- left leaves -->
+      <path d="M120 30 Q115 18 128 14 Q128 26 120 30Z" fill="#5EAA78" opacity="0.55"/>
+      <path d="M120 30 Q115 42 128 46 Q128 34 120 30Z" fill="#5EAA78" opacity="0.45"/>
+      <path d="M160 30 Q155 19 167 16 Q167 28 160 30Z" fill="#5EAA78" opacity="0.45"/>
+      <path d="M160 30 Q155 41 167 44 Q167 32 160 30Z" fill="#5EAA78" opacity="0.35"/>
+      <!-- right leaves -->
+      <path d="M480 30 Q485 18 472 14 Q472 26 480 30Z" fill="#5EAA78" opacity="0.55"/>
+      <path d="M480 30 Q485 42 472 46 Q472 34 480 30Z" fill="#5EAA78" opacity="0.45"/>
+      <path d="M440 30 Q445 19 433 16 Q433 28 440 30Z" fill="#5EAA78" opacity="0.45"/>
+      <path d="M440 30 Q445 41 433 44 Q433 32 440 30Z" fill="#5EAA78" opacity="0.35"/>
+      <!-- tiny accent dots -->
+      <circle cx="230" cy="30" r="1.5" fill="#C4922A" opacity="0.4"/>
+      <circle cx="370" cy="30" r="1.5" fill="#C4922A" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <!-- ── PHASE 1 ── -->
+  <div class="phase-card reveal">
+    <div class="phase-content-col" style="position:relative">
+      <div class="pc-number">01</div>
+      <span class="pc-badge" style="background:rgba(94,170,120,0.15);color:#5EAA78;border:1px solid rgba(94,170,120,0.3)">
+        🌸 &nbsp; Phase 01 — Khám Phá
+      </span>
+      <h3 class="pc-title" style="color:#85CFA0">
+        Taste Profiling
+        <em>Định Vị Gu Trà Cá Nhân</em>
+      </h3>
+      <p class="pc-timing">⏱ 0:00 — 0:20 &nbsp;·&nbsp; 20 phút</p>
+      <p class="pc-desc">
+        Trước khi sáng tạo, bạn cần biết mình thích gì. Phase mở đầu này là hành trình khám phá ngôn ngữ hương vị — người hướng dẫn (Tea Sommelier của Phúc Long) dẫn dắt bạn qua từng nhóm trà với mẫu thử nhỏ, câu hỏi gợi mở và bảng ghi nhận cảm xúc.
+      </p>
+      <div class="pc-activities">
+        <div class="pc-activities-title">Hoạt Động Trong Phase</div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(94,170,120,0.12);color:#5EAA78">🌸</div>
+          <div class="act-body">
+            <div class="act-title">Floral — Hương Hoa</div>
+            <div class="act-sub">Hoa Nhài, Hoa Cúc, Trà Xanh cao sơn — thanh thoát, nhẹ nhàng, dịu dàng. Phù hợp người thích vị tinh tế, trong lành.</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(255,232,198,0.1);color:#E2B95A">🥛</div>
+          <div class="act-body">
+            <div class="act-title">Creamy — Béo Mịn</div>
+            <div class="act-sub">Hồng Trà sữa, Matcha Latte, Oolong Sữa — đậm đà, bao phủ, ấm áp. Phù hợp người thích vị no, comfort drink.</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(232,213,181,0.1);color:#D4B880">☕</div>
+          <div class="act-body">
+            <div class="act-title">Roasted — Rang Đậm</div>
+            <div class="act-sub">Trà Ô Long Rang, Hồng Trà Assam — mạnh mẽ, sâu, hậu vị phức tạp. Phù hợp những tâm hồn ưa chiều sâu.</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(255,107,94,0.1);color:#FF8A7A">🍊</div>
+          <div class="act-body">
+            <div class="act-title">Fruity — Trái Cây</div>
+            <div class="act-sub">Trà Đào, Trà Vải, Trà Cam — tươi sáng, năng động, phá cách. Phù hợp người trẻ, thích sự nổi bật.</div>
+          </div>
+        </div>
+      </div>
+      <div class="pc-materials">
+        <div class="pc-materials-title">Vật liệu cần thiết</div>
+        <div class="material-tags">
+          <span class="mat-tag">Khay mẫu thử (4 loại)</span>
+          <span class="mat-tag">Bảng Flavor Profile cá nhân</span>
+          <span class="mat-tag">Bút ghi chú</span>
+          <span class="mat-tag">Nước lọc palate cleanse</span>
+          <span class="mat-tag">Thẻ mô tả hương vị</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase-visual-col">
+      <div class="taste-viz">
+        <div class="taste-grid">
+          <div class="taste-card">
+            <span class="tc-icon">🌸</span>
+            <div class="tc-label">Floral</div>
+            <div class="tc-desc">Thanh thoát · Trong lành · Nhẹ nhàng</div>
+            <div class="tc-bar" style="background:linear-gradient(90deg,#5EAA78,transparent)"></div>
+          </div>
+          <div class="taste-card">
+            <span class="tc-icon">🥛</span>
+            <div class="tc-label">Creamy</div>
+            <div class="tc-desc">Đậm đà · Béo mịn · Ấm áp</div>
+            <div class="tc-bar" style="background:linear-gradient(90deg,#E2B95A,transparent)"></div>
+          </div>
+          <div class="taste-card">
+            <span class="tc-icon">☕</span>
+            <div class="tc-label">Roasted</div>
+            <div class="tc-desc">Mạnh mẽ · Sâu · Phức tạp</div>
+            <div class="tc-bar" style="background:linear-gradient(90deg,#A07840,transparent)"></div>
+          </div>
+          <div class="taste-card">
+            <span class="tc-icon">🍊</span>
+            <div class="tc-label">Fruity</div>
+            <div class="tc-desc">Tươi sáng · Trẻ trung · Phá cách</div>
+            <div class="tc-bar" style="background:linear-gradient(90deg,#E08060,transparent)"></div>
+          </div>
+        </div>
+        <div class="taste-cta">
+          <div class="taste-cta-text">"Gu trà của bạn là...?"</div>
+          <div class="taste-question">🌿 &nbsp; Hành trình khám phá bắt đầu từ đây</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── PHASE 2 ── -->
+  <div class="phase-card flip reveal">
+    <div class="phase-content-col" style="position:relative">
+      <div class="pc-number">02</div>
+      <span class="pc-badge" style="background:rgba(196,146,42,0.15);color:var(--gold);border:1px solid rgba(196,146,42,0.3)">
+        🧪 &nbsp; Phase 02 — Sáng Tạo
+      </span>
+      <h3 class="pc-title" style="color:var(--gold-lt)">
+        Create Your Signature
+        <em>Tạo Công Thức Riêng Của Bạn</em>
+      </h3>
+      <p class="pc-timing">⏱ 0:20 — 0:50 &nbsp;·&nbsp; 30 phút</p>
+      <p class="pc-desc">
+        Đây là trái tim của toàn bộ workshop — bạn không còn là người uống, bạn là người tạo ra. Với sự hỗ trợ của barista Phúc Long, bạn kết hợp trà base từ kết quả Taste Profiling, điều chỉnh độ ngọt 5 mức, và lựa chọn topping theo phong cách riêng.
+      </p>
+      <div class="pc-activities">
+        <div class="pc-activities-title">Các Bước Pha Chế</div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(196,146,42,0.12);color:var(--gold)">1️⃣</div>
+          <div class="act-body">
+            <div class="act-title">Chọn Tea Base</div>
+            <div class="act-sub">Dựa trên kết quả Taste Profiling — barista gợi ý và giải thích từng lựa chọn phù hợp với gu của bạn.</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(196,146,42,0.12);color:var(--gold)">2️⃣</div>
+          <div class="act-body">
+            <div class="act-title">Điều Chỉnh Độ Ngọt</div>
+            <div class="act-sub">5 mức chọn lựa: 0% → 25% → 50% → 75% → 100%. Mỗi mức mang lại trải nghiệm vị giác hoàn toàn khác nhau.</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(196,146,42,0.12);color:var(--gold)">3️⃣</div>
+          <div class="act-body">
+            <div class="act-title">Chọn Tối Đa 3 Topping</div>
+            <div class="act-sub">Thạch nho, trân châu trắng/đen, kem cheese, thạch dừa, hạt chia… Mỗi topping thêm một tầng kết cấu và hương vị.</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(196,146,42,0.12);color:var(--gold)">4️⃣</div>
+          <div class="act-body">
+            <div class="act-title">Nhận Recipe Card Thủ Công</div>
+            <div class="act-sub">Thẻ công thức handmade được ghi tay và đóng dấu bởi barista — kỷ vật vật thể độc nhất của buổi workshop.</div>
+          </div>
+        </div>
+      </div>
+      <div class="pc-materials">
+        <div class="pc-materials-title">Vật liệu cần thiết</div>
+        <div class="material-tags">
+          <span class="mat-tag">Các loại trà base</span>
+          <span class="mat-tag">Toping đa dạng (8–10 loại)</span>
+          <span class="mat-tag">Recipe Card thủ công</span>
+          <span class="mat-tag">Dụng cụ pha chế</span>
+          <span class="mat-tag">Con dấu Phúc Long</span>
+          <span class="mat-tag">Ly uống cá nhân có khắc tên</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase-visual-col">
+      <div class="recipe-viz">
+        <div class="recipe-card">
+          <div class="rc-header">
+            <span class="rc-logo">✦ Phúc Long Recipe Card</span>
+            <span class="rc-heart">♡</span>
+          </div>
+          <div class="rc-drink-name">Jasmine Summer Breeze</div>
+          <div class="rc-sub-name">CÔNG THỨC CỦA BẠN · HANDCRAFTED</div>
+          <div class="rc-row-item">
+            <span class="rc-row-label">Tea Base</span>
+            <span class="rc-row-val">Trà Xanh Cao Sơn</span>
+          </div>
+          <div class="rc-row-item">
+            <span class="rc-row-label">Độ ngọt</span>
+            <span class="rc-row-val">50%</span>
+          </div>
+          <div class="rc-row-item">
+            <span class="rc-row-label">Topping</span>
+            <span class="rc-row-val">Thạch nho · Kem cheese</span>
+          </div>
+          <div class="rc-row-item">
+            <span class="rc-row-label">Thêm</span>
+            <span class="rc-row-val">Trân châu trắng</span>
+          </div>
+          <div class="rc-footer">
+            JB2487
+            <span class="rc-footer-sub">MÃ CÔNG THỨC CÁ NHÂN</span>
+          </div>
+        </div>
+        <div class="recipe-label">Recipe Card thủ công — kỷ niệm vật thể độc đáo</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── PHASE 3 ── -->
+  <div class="phase-card reveal">
+    <div class="phase-content-col" style="position:relative">
+      <div class="pc-number">03</div>
+      <span class="pc-badge" style="background:rgba(212,130,90,0.15);color:#D4825A;border:1px solid rgba(212,130,90,0.3)">
+        📱 &nbsp; Phase 03 — Số Hóa
+      </span>
+      <h3 class="pc-title" style="color:var(--blush)">
+        Save to Digital Profile
+        <em>Lưu Bản Sắc Trà — Mãi Mãi</em>
+      </h3>
+      <p class="pc-timing">⏱ 0:50 — 1:15 &nbsp;·&nbsp; 25 phút</p>
+      <p class="pc-desc">
+        Công thức trà của bạn không dừng lại ở tờ giấy — nó được số hóa và lưu vĩnh viễn trên Phúc Long App, kèm mã JB-xxxx độc quyền. Từ giờ, bạn có thể đặt lại đúng ly trà của mình tại bất kỳ chi nhánh nào, bất kỳ lúc nào.
+      </p>
+      <div class="pc-activities">
+        <div class="pc-activities-title">Các Bước Trong Phase</div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(212,130,90,0.12);color:#D4825A">📲</div>
+          <div class="act-body">
+            <div class="act-title">Đăng nhập / Tạo tài khoản Phúc Long App</div>
+            <div class="act-sub">Hỗ trợ tại chỗ cho những ai chưa cài app. Cần khoảng 2 phút để hoàn tất đăng ký.</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(212,130,90,0.12);color:#D4825A">💾</div>
+          <div class="act-body">
+            <div class="act-title">Lưu công thức vào Hồ Sơ Trà Cá Nhân</div>
+            <div class="act-sub">Nhận mã công thức riêng — bản sắc số tồn tại mãi cùng hành trình thưởng trà của bạn.</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(212,130,90,0.12);color:#D4825A">🏅</div>
+          <div class="act-body">
+            <div class="act-title">Mở Khóa Tea Explorer Badge</div>
+            <div class="act-sub">Badge đầu tiên trong Hộ Chiếu Thưởng Trà — mở khóa quyền truy cập các sản phẩm Limited Edition độc quyền.</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(212,130,90,0.12);color:#D4825A">👯</div>
+          <div class="act-body">
+            <div class="act-title">Tìm Tea Twins</div>
+            <div class="act-sub">Hệ thống gợi ý những người có Flavor Profile tương đồng — kết nối cộng đồng những người cùng gu trà.</div>
+          </div>
+        </div>
+      </div>
+      <div class="pc-materials">
+        <div class="pc-materials-title">Vật liệu cần thiết</div>
+        <div class="material-tags">
+          <span class="mat-tag">Phúc Long App (iOS / Android)</span>
+          <span class="mat-tag">WiFi tốc độ cao tại chi nhánh</span>
+          <span class="mat-tag">QR code setup nhanh</span>
+          <span class="mat-tag">Hỗ trợ kỹ thuật tại chỗ</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase-visual-col">
+      <div class="passport-viz">
+        <div class="passport-cover">
+          <div class="pp-logo-ring">🍃</div>
+          <div class="pp-title">HỘ CHIẾU<br>THƯỞNG TRÀ</div>
+          <div class="pp-script">Phúc Long</div>
+          <div class="pp-since">SINCE 1968</div>
+        </div>
+        <div class="passport-features">
+          <div class="pf-row">
+            <span class="pf-icon">💾</span>
+            <span class="pf-text">Lưu công thức vĩnh viễn — đặt lại bất kỳ lúc nào</span>
+          </div>
+          <div class="pf-row">
+            <span class="pf-icon">🔢</span>
+            <span class="pf-text">Mã JB-xxxx — bản sắc số cá nhân của riêng bạn</span>
+          </div>
+          <div class="pf-row">
+            <span class="pf-icon">🏅</span>
+            <span class="pf-text">Tea Passport Badge — mở khóa LTO độc quyền</span>
+          </div>
+          <div class="pf-row">
+            <span class="pf-icon">👯</span>
+            <span class="pf-text">Tea Twin Matching — cộng đồng cùng gu trà</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── PHASE 4 ── -->
+  <div class="phase-card flip reveal">
+    <div class="phase-content-col" style="position:relative">
+      <div class="pc-number">04</div>
+      <span class="pc-badge" style="background:rgba(106,176,212,0.15);color:#6AB0D4;border:1px solid rgba(106,176,212,0.3)">
+        🎉 &nbsp; Phase 04 — Kết Nối
+      </span>
+      <h3 class="pc-title" style="color:#A8D8F0">
+        Share &amp; Celebrate
+        <em>Chia Sẻ, Gắn Kết &amp; Khởi Đầu Hành Trình</em>
+      </h3>
+      <p class="pc-timing">⏱ 1:15 — 1:30 &nbsp;·&nbsp; 15 phút</p>
+      <p class="pc-desc">
+        Kết thúc workshop không phải dấu chấm hết — đây là khoảnh khắc bạn chính thức gia nhập cộng đồng Tea Connoisseur của Phúc Long. Chia sẻ, kết nối Tea Twins, chụp ảnh tại photo booth và nhận phần quà đặc biệt.
+      </p>
+      <div class="pc-activities">
+        <div class="pc-activities-title">Hoạt Động Kết Thúc</div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(106,176,212,0.12);color:#6AB0D4">📸</div>
+          <div class="act-body">
+            <div class="act-title">Photo Booth Workshop Độc Quyền</div>
+            <div class="act-sub">Góc chụp ảnh được setup riêng với backdrop Phúc Long, cùng ly trà và Recipe Card — nội dung check-in có chiều sâu, không chỉ là thức uống.</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(106,176,212,0.12);color:#6AB0D4">🎁</div>
+          <div class="act-body">
+            <div class="act-title">Phần Quà Từ Phúc Long</div>
+            <div class="act-sub">Mini Tea Booklet + Coupon 10% off lần ghé tiếp theo. Phần quà nhỏ, kỷ niệm lớn — nhắc nhở về một trải nghiệm có ý nghĩa.</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(106,176,212,0.12);color:#6AB0D4">🌿</div>
+          <div class="act-body">
+            <div class="act-title">Kết Nối Tea Twins</div>
+            <div class="act-sub">App hiển thị danh sách Tea Twins trong cùng buổi workshop — đây là khoảnh khắc gặp gỡ và kết nối với những người có cùng gu trà.</div>
+          </div>
+        </div>
+        <div class="activity">
+          <div class="act-icon" style="background:rgba(106,176,212,0.12);color:#6AB0D4">⭐</div>
+          <div class="act-body">
+            <div class="act-title">Đánh Giá &amp; Phản Hồi</div>
+            <div class="act-sub">Chia sẻ cảm nhận để giúp Phúc Long cải thiện và phát triển các sản phẩm Limited Time Offer phù hợp hơn với cộng đồng.</div>
+          </div>
+        </div>
+      </div>
+      <div class="pc-materials">
+        <div class="pc-materials-title">Setup cần thiết</div>
+        <div class="material-tags">
+          <span class="mat-tag">Photo Booth backdrop Phúc Long</span>
+          <span class="mat-tag">Mini Tea Booklet làm quà</span>
+          <span class="mat-tag">Coupon 10% off</span>
+          <span class="mat-tag">QR khảo sát phản hồi</span>
+          <span class="mat-tag">Props chụp ảnh</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase-visual-col">
+      <div class="celebrate-viz">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(246,239,224,0.4);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem">Bạn đã nhận được</div>
+        <div class="celebration-badges">
+          <div class="cel-badge">
+            <span class="cel-badge-icon">🏅</span>
+            <div class="cel-badge-name">Tea Explorer</div>
+            <div class="cel-badge-desc">Badge đầu tiên trong hành trình</div>
+          </div>
+          <div class="cel-badge">
+            <span class="cel-badge-icon">🧾</span>
+            <div class="cel-badge-name">Recipe Card</div>
+            <div class="cel-badge-desc">Công thức trà thủ công</div>
+          </div>
+          <div class="cel-badge">
+            <span class="cel-badge-icon">🔢</span>
+            <div class="cel-badge-name">Mã JB-xxxx</div>
+            <div class="cel-badge-desc">Bản sắc số cá nhân</div>
+          </div>
+          <div class="cel-badge">
+            <span class="cel-badge-icon">🎁</span>
+            <div class="cel-badge-name">Phần Quà</div>
+            <div class="cel-badge-desc">Booklet + 10% Off</div>
+          </div>
+        </div>
+        <div class="celebrate-msg">"Đây chỉ là bước đầu của<br>hành trình Tea Connoisseur của bạn."</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /phases-section -->
+
+
+<!-- ═══════════════════════════════════════
+     MATERIALS LIST
+════════════════════════════════════════ -->
+<div class="materials-bg">
+  <div class="section">
+    <div style="text-align:center;margin-bottom:3rem" class="reveal">
+      <p class="section-overline" style="text-align:center">Chuẩn Bị</p>
+      <h2 class="section-title" style="text-align:center">Vật liệu &amp; <em>Thiết bị</em> Workshop</h2>
+      <div class="ornament" style="max-width:280px;margin:0 auto">
+        <div class="ornament-line"></div>
+        <div class="ornament-gem-sm"></div>
+        <div class="ornament-gem"></div>
+        <div class="ornament-gem-sm"></div>
+        <div class="ornament-line"></div>
+      </div>
+    </div>
+    <div class="materials-grid reveal">
+      <div class="material-item">
+        <span class="mi-icon">🍃</span>
+        <div class="mi-title">Trà Nguyên Liệu</div>
+        <div class="mi-desc">4 nhóm hương vị đặc trưng — Floral, Creamy, Roasted, Fruity — với các loại trà premium của Phúc Long.</div>
+      </div>
+      <div class="material-item">
+        <span class="mi-icon">🧊</span>
+        <div class="mi-title">Topping &amp; Nguyên Phụ Liệu</div>
+        <div class="mi-desc">8–10 loại topping: trân châu, thạch, kem cheese, hạt chia, thạch dừa… đầy đủ cho mọi sáng tạo.</div>
+      </div>
+      <div class="material-item">
+        <span class="mi-icon">🧾</span>
+        <div class="mi-title">Recipe Card Thủ Công</div>
+        <div class="mi-desc">Thẻ công thức giấy cao cấp, ghi tay và đóng dấu bởi barista — kỷ niệm vật thể của buổi workshop.</div>
+      </div>
+      <div class="material-item">
+        <span class="mi-icon">📱</span>
+        <div class="mi-title">Phúc Long App</div>
+        <div class="mi-desc">Ứng dụng chính thức để lưu công thức, nhận badge, và kết nối Tea Twins. Hỗ trợ cài đặt tại chỗ.</div>
+      </div>
+      <div class="material-item">
+        <span class="mi-icon">📋</span>
+        <div class="mi-title">Bảng Flavor Profile</div>
+        <div class="mi-desc">Phiếu ghi nhận cảm xúc và kết quả Taste Profiling — công cụ dẫn hướng cho phase sáng tạo.</div>
+      </div>
+      <div class="material-item">
+        <span class="mi-icon">📸</span>
+        <div class="mi-title">Photo Booth Setup</div>
+        <div class="mi-desc">Backdrop, props và ánh sáng được thiết kế riêng — tạo nội dung check-in có chiều sâu và tính thẩm mỹ cao.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     TAKEAWAY
+════════════════════════════════════════ -->
+<section class="section">
+  <div style="margin-bottom:3.5rem;text-align:center" class="reveal">
+    <p class="section-overline" style="text-align:center">Sau Workshop</p>
+    <h2 class="section-title" style="text-align:center">Bạn mang về <em>những gì?</em></h2>
+    <div class="ornament" style="max-width:280px;margin:0 auto">
+      <div class="ornament-line"></div>
+      <div class="ornament-gem-sm"></div>
+      <div class="ornament-gem"></div>
+      <div class="ornament-gem-sm"></div>
+      <div class="ornament-line"></div>
+    </div>
+  </div>
+  <div class="takeaway-layout">
+    <div class="takeaway-list reveal">
+      <div class="tk-item">
+        <div class="tk-num">01</div>
+        <div class="tk-body">
+          <div class="tk-title">Recipe Card Thủ Công — Kỷ Niệm Vật Thể</div>
+          <div class="tk-sub">Thẻ công thức ghi tay, đóng dấu Phúc Long — phiên bản vật thể độc nhất của công thức trà do chính tay bạn tạo ra.</div>
+        </div>
+      </div>
+      <div class="tk-item">
+        <div class="tk-num">02</div>
+        <div class="tk-body">
+          <div class="tk-title">Mã Công Thức Cá Nhân (JB-xxxx)</div>
+          <div class="tk-sub">Đặt lại đúng ly trà của bạn tại bất kỳ chi nhánh Phúc Long nào, chia sẻ với bạn bè và Tea Twins — bản sắc số mãi mãi.</div>
+        </div>
+      </div>
+      <div class="tk-item">
+        <div class="tk-num">03</div>
+        <div class="tk-body">
+          <div class="tk-title">Tea Explorer Badge — Bước Đầu Tea Passport</div>
+          <div class="tk-sub">Badge đầu tiên trong Hộ Chiếu Thưởng Trà — mở khóa quyền truy cập sản phẩm Limited Edition và bắt đầu hành trình sưu tập.</div>
+        </div>
+      </div>
+      <div class="tk-item">
+        <div class="tk-num">04</div>
+        <div class="tk-body">
+          <div class="tk-title">10% Off Lần Ghé Tiếp Theo</div>
+          <div class="tk-sub">Coupon ưu đãi nhỏ với ý nghĩa lớn — lời mời quay lại và tiếp tục hành trình Tea Connoisseur cùng Phúc Long.</div>
+        </div>
+      </div>
+      <div class="tk-item">
+        <div class="tk-num">05</div>
+        <div class="tk-body">
+          <div class="tk-title">Kết Nối Tea Twins Trong Cộng Đồng</div>
+          <div class="tk-sub">Danh sách những người có Flavor Profile tương đồng — cộng đồng những Tea Connoisseur cùng gu, cùng hành trình.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="takeaway-right reveal reveal-delay-2">
+      <div class="passport-preview-large">
+        <div class="ppl-title">Hộ Chiếu Thưởng Trà của bạn — sau Workshop</div>
+        <div class="badge-stamps">
+          <div class="badge-stamp">
+            <span class="bs-icon">🌸</span>
+            <span class="bs-name">Tea Explorer</span>
+          </div>
+          <div class="badge-stamp" style="opacity:0.3">
+            <span class="bs-icon">🔒</span>
+            <span class="bs-name">Oolong Specialist</span>
+          </div>
+          <div class="badge-stamp" style="opacity:0.3">
+            <span class="bs-icon">🔒</span>
+            <span class="bs-name">Roast Master</span>
+          </div>
+          <div class="badge-stamp" style="opacity:0.3">
+            <span class="bs-icon">🔒</span>
+            <span class="bs-name">Seasonal Collector</span>
+          </div>
+        </div>
+      </div>
+      <p class="passport-note">
+        Tea Explorer là badge đầu tiên — khởi đầu của hành trình sưu tập không giới hạn trong Hộ Chiếu Thưởng Trà Phúc Long. Mỗi lần mua, mỗi mùa vụ, mỗi LTO mới là một badge mới đang chờ bạn khám phá.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════
+     TIPS
+════════════════════════════════════════ -->
+<div style="background:var(--forest);border-top:1px solid rgba(196,146,42,0.12);border-bottom:1px solid rgba(196,146,42,0.12);padding:5rem 2rem">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:3rem" class="reveal">
+      <p class="section-overline" style="text-align:center">Lưu Ý Quan Trọng</p>
+      <h2 class="section-title" style="text-align:center">Để Workshop <em>thành công</em> nhất</h2>
+    </div>
+    <div class="tips-grid reveal">
+      <div class="tip-card tip1">
+        <div class="tip-icon">🧑‍🏫</div>
+        <div class="tip-title">Người Hướng Dẫn Chuyên Nghiệp</div>
+        <div class="tip-text">Mỗi buổi workshop cần ít nhất 1 Tea Sommelier được đào tạo bởi Phúc Long và 1–2 barista hỗ trợ pha chế. Người hướng dẫn là linh hồn của toàn bộ trải nghiệm — đảm bảo kiến thức trà và kỹ năng dẫn dắt nhóm.</div>
+      </div>
+      <div class="tip-card tip2">
+        <div class="tip-icon">📅</div>
+        <div class="tip-title">Đặt Lịch Trước Tối Thiểu 3 Ngày</div>
+        <div class="tip-text">Workshop cần phòng riêng (Private Meeting Room) và nguyên liệu được chuẩn bị đặc biệt. Nhóm từ 10–25 người, đặt lịch qua Phúc Long App hoặc liên hệ trực tiếp chi nhánh muốn tổ chức.</div>
+      </div>
+      <div class="tip-card tip3">
+        <div class="tip-icon">📱</div>
+        <div class="tip-title">Tải App Trước Khi Đến</div>
+        <div class="tip-text">Khuyến khích mọi người cài đặt Phúc Long App và tạo tài khoản từ trước để Phase 3 diễn ra nhanh và suôn sẻ hơn. Có WiFi hỗ trợ tại chỗ nhưng cài sẵn sẽ tốt hơn.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-ornament">
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-gem-sm"></div>
+      <div class="ornament-gem"></div>
+      <div class="ornament-gem-sm"></div>
+      <div class="ornament-line"></div>
+    </div>
+  </div>
+
+  <div class="footer-logo-large">Phúc Long Heritage</div>
+
+  <!-- Decorative branch -->
+  <div style="margin:0.5rem auto 0.25rem;opacity:0.4;pointer-events:none">
+    <svg width="260" height="32" viewBox="0 0 260 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 16 Q130 14 240 16" stroke="#C4922A" stroke-width="0.7"/>
+      <rect x="7" y="13" width="6" height="6" transform="rotate(45 10 16)" fill="#C4922A"/>
+      <rect x="247" y="13" width="6" height="6" transform="rotate(45 250 16)" fill="#C4922A"/>
+      <rect x="127" y="13.5" width="5" height="5" transform="rotate(45 129.5 16)" fill="#C4922A"/>
+      <path d="M70 16 Q65 6 76 3 Q76 13 70 16Z" fill="#5EAA78"/>
+      <path d="M70 16 Q65 26 76 29 Q76 19 70 16Z" fill="#5EAA78" opacity="0.7"/>
+      <path d="M190 16 Q195 6 184 3 Q184 13 190 16Z" fill="#5EAA78"/>
+      <path d="M190 16 Q195 26 184 29 Q184 19 190 16Z" fill="#5EAA78" opacity="0.7"/>
+    </svg>
+  </div>
+
+  <div class="footer-slogan">Vạn Vị Tâm Giao</div>
+
+  <div class="footer-meta">
+    <span>Since 1968</span>
+    <span style="color:rgba(196,146,42,0.3)">·</span>
+    <span>Find Your Tea Identity Workshop</span>
+    <span style="color:rgba(196,146,42,0.3)">·</span>
+    <span>Tea &amp; Coffee</span>
+  </div>
+
+  <div class="footer-hashtag">#PhucLongTeaIdentity &nbsp;·&nbsp; #VạnVịTâmGiao &nbsp;·&nbsp; #TeaConnoisseur</div>
+
+</footer>
+
+
+<script>
+// Intersection Observer — scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal, .tl-item, .phase-card').forEach(el => {
+  el.classList.add('reveal');
+  observer.observe(el);
+});
+
+// Also directly target phase cards and timeline items
+document.querySelectorAll('.tl-item').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.12) + 's';
+  observer.observe(el);
+});
+
+// Taste card interactive fill
+document.querySelectorAll('.taste-card .tc-bar').forEach(bar => {
+  const parent = bar.parentElement;
+  const original = bar.style.background;
+  parent.addEventListener('mouseenter', () => {
+    bar.style.width = '100%';
+    bar.style.transition = 'width 0.5s ease';
+  });
+  parent.addEventListener('mouseleave', () => {
+    bar.style.width = '60%';
+  });
+  bar.style.width = '60%';
+  bar.style.transition = 'width 0.5s ease';
+});
+</script>
+
+</body>
+</html>
